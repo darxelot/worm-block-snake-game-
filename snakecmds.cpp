@@ -6,20 +6,16 @@ void sneic::drawBodi() {
 
 char sneic::keyDetect() {
 
-    if (IsKeyDown(KEY_DOWN)) {
-        
+    if (IsKeyDown(KEY_DOWN)) {      
         lastMove = 'S';
     }
-    else if (IsKeyDown(KEY_UP)) {
-        
+    else if (IsKeyDown(KEY_UP)) {    
         lastMove = 'W';
     }
-    else if (IsKeyDown(KEY_RIGHT)) {
-        
+    else if (IsKeyDown(KEY_RIGHT)) {   
         lastMove = 'D';
     }
-     else if (IsKeyDown(KEY_LEFT)) {
-        
+     else if (IsKeyDown(KEY_LEFT)) {  
         lastMove = 'A';
     }
 
@@ -31,6 +27,7 @@ void sneic::updateMove(char key) {
         case 'S':
         refY = refY + snLength;
         break;
+
         case 'W':
         refY = refY - snLength;
         break;
@@ -69,6 +66,9 @@ void sneic::generateMap() {
             }
             else {
                 DrawRectangle(j * snGirth, i * snLength, snLength, snGirth, g2);
+            }
+            if(i == 0 || j == 0 || i == (my - 1) || j == (mx - 1)) {
+                DrawRectangle(j * snGirth, i * snLength, snLength, snGirth, g3);
             }           
         }
     }
