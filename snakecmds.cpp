@@ -1,5 +1,15 @@
 #include "snake.h"
 
+sneic::sneic(int x, int y) {
+    snX = x;
+    snY = y;
+}
+
+sneic::sneic() {
+    snX = 2 * snLength;
+    snY = GetScreenHeight() / 2;
+}
+
 int sneic::getSnX() {
     return snX;
 }
@@ -8,8 +18,11 @@ int sneic::getSnY() {
     return snY;
 }
 
-void sneic::drawBodi() {
-    DrawRectangle(snX, snY, snLength, snGirth, r1);
+void sneic::drawMainBodi() {
+    DrawRectangle(snX, snY, snLength, snGirth, s1);
+}
+void sneic::drawOtherBodi(int x, int y){
+    DrawRectangle(x, y, snLength, snGirth, s1);
 }
 
 char sneic::keyDetect() {
@@ -29,6 +42,7 @@ char sneic::keyDetect() {
 
     return lastMove;
 }
+
 
 void sneic::updateMove(char key) {
     switch(key) {
@@ -66,13 +80,13 @@ void sneic::generateMap() {
     for(int i = 0; i < mY; i += 1) {
         for(int j = 0; j < mX; j += 1) {
             if((i + j) % 2 == 0) {
-                DrawRectangle(j * snGirth, i * snLength, snLength, snGirth, g1);
+                DrawRectangle(j * snGirth, i * snLength, snLength, snGirth, m1);
             }
             else {
-                DrawRectangle(j * snGirth, i * snLength, snLength, snGirth, g2);
+                DrawRectangle(j * snGirth, i * snLength, snLength, snGirth, m2);
             }
             if(i == 0 || j == 0 || i == (mY - 1) || j == (mX - 1)) {
-                DrawRectangle(j * snGirth, i * snLength, snLength, snGirth, g3);
+                DrawRectangle(j * snGirth, i * snLength, snLength, snGirth, m3);
             }           
         }
     }
@@ -101,7 +115,7 @@ void apple::placeRandomApple() {
         apY = GetRandomValue(apRndmY.front(), apRndmY.back());
     }
 
-    DrawCircle(apX * snRefG + apGirth, apY * snRefL + apLength, apLength / 2, a1);
+    DrawCircle(apX * snRefG + snRefG / 2, apY * snRefL + snRefL / 2, apLength / 2, a1);
 
     appleSpawned = true;
 }
@@ -109,6 +123,7 @@ void apple::placeRandomApple() {
 void apple::checkAppleEaten(int x, int y) {
     if(x == (apX * snRefG) && y == (apY * snRefL)) {
         appleSpawned = false;
+        score += 1;
     }
 }
 
@@ -116,4 +131,6 @@ bool apple::getRGStatus() {
     return rndmGenerated;
 }
 
-
+int apple::getScore() {
+    return score;
+}

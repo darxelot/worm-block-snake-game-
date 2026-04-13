@@ -1,7 +1,23 @@
 #include <raylib.h>
 #include "snake.h"
 
+std::vector<sneic> body;
+int bodyCnt = -1;
+void addBody(int sc) {
+    if(sc > bodyCnt) {
+        bodyCnt = sc;
+        if(bodyCnt >= 1) {
+           sneic bd (body.at(bodyCnt - 1).getSnX(), body.at(bodyCnt - 1).getSnY());
+           body.push_back(bd);
+        }
+        else{
+           sneic bd;
+           body.push_back(bd);
+    }    
 
+    }
+    
+}
 
 int main()
 {
@@ -12,39 +28,56 @@ int main()
     sneic s1;
     apple a1;
     char key;
+
+    int flagX;
+    int flagY;
+    char flagKey;
+
     
 
     while(!WindowShouldClose()) {
         //pre-draw
-        key = s1.keyDetect();
+        addBody(a1.getScore());
+        
+
+        key = body.front().keyDetect();
+
 
         if(a1.getRGStatus() == false) {
             a1.genApValues();
-        }
-
-        
+        }   
 
         //draw
         BeginDrawing();
 
-        s1.generateMap();
+        body.front().generateMap();
 
+        if(body.front().clock()) {     
+            if(flagKey != body.front().keyDetect()) {
+                flagKey = body.front().keyDetect();
+                flagX = body.front().getSnX();
+                flagY = body.front().getSnY();
+            }   
+            for(int i = 0; i <= bodyCnt; i++){
+                body.at(i).updateMove(key);         
+            }
+        }   
 
-        if(s1.clock()) {
-            s1.updateMove(key);
+        body.front().collisionCheck();
+        a1.checkAppleEaten(body.front().getSnX(), body.front().getSnY());
+
+        for(int i = 0; i <= bodyCnt; i++){
+            if(i > 0){
+                body.at(i).drawOtherBodi(body.front().getSnX() - i * 50,
+                                         body.front().getSnY() - i * 50);
+            }
+            else{
+                body.at(i).drawMainBodi();
+            }
+            
         }
 
-        s1.collisionCheck();
-        a1.checkAppleEaten(s1.getSnX(), s1.getSnY());
-
-        s1.drawBodi();
-
-        
-        
-
-        a1.placeRandomApple();
-        
-        
+        a1.placeRandomApple();       
 
         EndDrawing();
     }
