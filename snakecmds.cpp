@@ -1,7 +1,7 @@
 #include "snake.h"
 
 void sneic::drawBodi() {
-    DrawRectangle(refX, refY, snLength, snGirth, r1);
+    DrawRectangle(snX, snY, snLength, snGirth, r1);
 }
 
 char sneic::keyDetect() {
@@ -25,31 +25,27 @@ char sneic::keyDetect() {
 void sneic::updateMove(char key) {
     switch(key) {
         case 'S':
-        refY = refY + snLength;
+        snY = snY + snLength;
         break;
 
         case 'W':
-        refY = refY - snLength;
+        snY = snY - snLength;
         break;
         
         case 'D':
-        refX = refX + snGirth;
+        snX = snX + snGirth;
         break;
 
         case 'A':
-        refX = refX - snGirth;
+        snX = snX - snGirth;
         break;
     }
 
 }
 
-
-
-
-
-bool sneic::checkAvaliable() {
+bool sneic::clock() {
     tick++;
-    if(tick > 15){
+    if(tick > 10){
         tick = 0;
         return true;
     }
@@ -59,18 +55,53 @@ bool sneic::checkAvaliable() {
 }
 
 void sneic::generateMap() {
-    for(int i = 0; i < my; i += 1) {
-        for(int j = 0; j < mx; j += 1) {
+    for(int i = 0; i < mY; i += 1) {
+        for(int j = 0; j < mX; j += 1) {
             if((i + j) % 2 == 0) {
                 DrawRectangle(j * snGirth, i * snLength, snLength, snGirth, g1);
             }
             else {
                 DrawRectangle(j * snGirth, i * snLength, snLength, snGirth, g2);
             }
-            if(i == 0 || j == 0 || i == (my - 1) || j == (mx - 1)) {
+            if(i == 0 || j == 0 || i == (mY - 1) || j == (mX - 1)) {
                 DrawRectangle(j * snGirth, i * snLength, snLength, snGirth, g3);
             }           
         }
     }
 }
 
+void sneic::collisionCheck() {
+    if (snX <= 0 || snX >= (GetScreenWidth() - snGirth) || snY <= 0 || snY >= (GetScreenHeight() - snLength)) {
+        CloseWindow();
+    }
+}
+
+void apple::genApValues() {   
+    for(int i = 1; i < mY - 1; i += 1) {
+        apRndmY.push_back(i);
+    }
+    for(int j = 1; j < mX - 1; j += 1) {
+        apRndmX.push_back(j);
+    }
+    rndmGenerated = true;
+}
+
+void apple::placeRandomApple() {
+
+
+        apX = GetRandomValue(apRndmX.front(), apRndmX.back());
+        apY = GetRandomValue(apRndmY.front(), apRndmY.back());
+    
+
+    DrawCircle(apX * snRefX + apGirth, apY * snRefY + apLength, apLength / 2, a1);
+
+    appleSpawned = true;
+}
+
+bool apple::getRGStatus() {
+    return rndmGenerated;
+}
+
+bool apple::getAppleSpawned() {
+    return appleSpawned;
+}

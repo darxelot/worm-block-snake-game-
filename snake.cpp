@@ -10,22 +10,34 @@ int main()
     InitWindow(scrWidth, scrHeight, "sneic");
     SetTargetFPS(60);
     sneic s1;
+    apple a1;
     char key;
     
 
     while(!WindowShouldClose()) {
-        //loop
+        //pre-draw
         key = s1.keyDetect();
+
+        if(a1.getRGStatus() == false) {
+            a1.genApValues();
+        }
 
         //draw
         BeginDrawing();
 
         s1.generateMap();
 
-        s1.drawBodi();
-        if(s1.checkAvaliable()) {
+        
+
+        if(s1.clock()) {
             s1.updateMove(key);
         }
+
+        s1.collisionCheck();
+
+        s1.drawBodi();
+
+        a1.placeRandomApple();
 
         EndDrawing();
     }
