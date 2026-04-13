@@ -88,10 +88,10 @@ void apple::genApValues() {
 
 void apple::placeRandomApple() {
 
-
+    if(appleSpawned == false){
         apX = GetRandomValue(apRndmX.front(), apRndmX.back());
         apY = GetRandomValue(apRndmY.front(), apRndmY.back());
-    
+    }
 
     DrawCircle(apX * snRefX + apGirth, apY * snRefY + apLength, apLength / 2, a1);
 
