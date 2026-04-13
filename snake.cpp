@@ -10,10 +10,12 @@ int main()
     InitWindow(scrWidth, scrHeight, "sneic");
     SetTargetFPS(60);
     sneic s1;
+    char key;
+    
 
     while(!WindowShouldClose()) {
         //loop
-
+        key = s1.keyDetect();
 
         //draw
         BeginDrawing();
@@ -22,7 +24,7 @@ int main()
 
         s1.drawBodi();
         if(s1.checkAvaliable()) {
-            s1.keyDetect();
+            s1.updateMove(key);
         }
 
         EndDrawing();

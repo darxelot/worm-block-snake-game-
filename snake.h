@@ -5,6 +5,7 @@
 
 class sneic {
    private:
+   char lastMove;
    int snLength = 50;
    int snGirth = 50;
    int mx = GetScreenWidth() / snLength;
