@@ -1,5 +1,13 @@
 #include "snake.h"
 
+int sneic::getSnX() {
+    return snX;
+}
+
+int sneic::getSnY() {
+    return snY;
+}
+
 void sneic::drawBodi() {
     DrawRectangle(snX, snY, snLength, snGirth, r1);
 }
@@ -93,15 +101,19 @@ void apple::placeRandomApple() {
         apY = GetRandomValue(apRndmY.front(), apRndmY.back());
     }
 
-    DrawCircle(apX * snRefX + apGirth, apY * snRefY + apLength, apLength / 2, a1);
+    DrawCircle(apX * snRefG + apGirth, apY * snRefL + apLength, apLength / 2, a1);
 
     appleSpawned = true;
+}
+
+void apple::checkAppleEaten(int x, int y) {
+    if(x == (apX * snRefG) && y == (apY * snRefL)) {
+        appleSpawned = false;
+    }
 }
 
 bool apple::getRGStatus() {
     return rndmGenerated;
 }
 
-bool apple::getAppleSpawned() {
-    return appleSpawned;
-}
+

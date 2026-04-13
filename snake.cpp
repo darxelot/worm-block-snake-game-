@@ -22,22 +22,29 @@ int main()
             a1.genApValues();
         }
 
+        
+
         //draw
         BeginDrawing();
 
         s1.generateMap();
 
-        
 
         if(s1.clock()) {
             s1.updateMove(key);
         }
 
         s1.collisionCheck();
+        a1.checkAppleEaten(s1.getSnX(), s1.getSnY());
 
         s1.drawBodi();
 
+        
+        
+
         a1.placeRandomApple();
+        
+        
 
         EndDrawing();
     }

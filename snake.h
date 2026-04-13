@@ -3,16 +3,15 @@
 
 #include<raylib.h>
 #include<vector>
+#include<iostream>
 
 class sneic {
    private:
    char lastMove;
 
-   int snGirth = 50;
-   int snLength = 50;
+   const int snGirth = 50; // snake dimensions
+   const int snLength = 50;
 
-   int snX = 2 * snLength;
-   int snY = GetScreenHeight() / 2;
 
    int tick = 1;
 
@@ -23,28 +22,38 @@ class sneic {
 
    protected:
 
-   int snRefX = snGirth;
-   int snRefY = snLength;
+   int snX = 2 * snLength; // snake X position
+   int snY = GetScreenHeight() / 2; // snake Y position
+
+   int snRefG = snGirth; 
+   int snRefL = snLength;
    int mX = GetScreenWidth() / snLength;
    int mY = GetScreenHeight() / snGirth;
 
    public:
 
-   void drawBodi();
-   void updateMove(char key);  
-   void generateMap();
-   void collisionCheck();
+   int getSnX();
+   int getSnY();
 
-   char keyDetect();
+   void printsn() { // debug purposes, will deleate later
+      std::cout << "snake:" << snX << "," << snY << std::endl;
+   }
 
-   bool clock();
+   void drawBodi(); // draws snake
+   void updateMove(char key); // moves snake grid by grid based on key input
+   void generateMap(); // generates map
+   void collisionCheck(); // checks for wall collision
+
+   char keyDetect(); // detects key input
+
+   bool clock(); // tick-based movement for snake
 };
 
 class apple : public sneic {
    private:
 
-   int apLength = 25;
-   int apGirth = 25;
+   const int apLength = 25;
+   const int apGirth = 25;
    int apX;
    int apY;
 
@@ -59,10 +68,14 @@ class apple : public sneic {
    public:
 
    bool getRGStatus();
-   bool getAppleSpawned();
    
    void genApValues();
    void placeRandomApple();
+   void checkAppleEaten(int x, int y);
+
+   void printap() { // debug purposes, will deleate later
+      std::cout<< "snake:" << getSnX() << "," << getSnY() << " ; " << "apple:" << apX * snRefG << "," << apY * snRefL << std::endl;
+   }
 
 };
 
