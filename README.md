@@ -2,7 +2,7 @@ This is a project I made in order to learn some of the raylib library + some new
 
 Controlls: W A S D
 
-I know this probably won't see the light on other systems, as I don't know docker (and bcz i only attached the c++ files, and not the cmake, json and others), 
+I know this probably won't see the light of the day on other systems, as I don't know docker (and bcz i only attached the c++ files, and not the cmake, json and others), 
 but here are some known issues:
 1. I wanted to add movement restriction (if the snakes moves by W, it can't switch on S, or if it moves by D, it can't switch on A), but I couldn't implement it.
    So right now the game just ends if the snakes goes the oposite direction intoi itself. The issue appears when the snake is 2 blocks, because the selfCollision function
