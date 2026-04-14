@@ -3,20 +3,12 @@
 
 std::vector<sneic> body;
 int bodyCnt = -1;
-void addBody(int sc) {
+void addBody(int sc) { // still got work here to do
     if(sc > bodyCnt) {
         bodyCnt = sc;
-        if(bodyCnt >= 1) {
-           sneic bd (body.at(bodyCnt - 1).getSnX(), body.at(bodyCnt - 1).getSnY());
-           body.push_back(bd);
-        }
-        else{
-           sneic bd;
-           body.push_back(bd);
+        sneic bd;
+        body.push_back(bd);
     }    
-
-    }
-    
 }
 
 int main()
@@ -28,10 +20,6 @@ int main()
     sneic s1;
     apple a1;
     char key;
-
-    int flagX;
-    int flagY;
-    char flagKey;
 
     
 
@@ -52,21 +40,23 @@ int main()
 
         body.front().generateMap();
 
-        if(body.front().clock()) {     
-            if(flagKey != body.front().keyDetect()) {
-                flagKey = body.front().keyDetect();
-                flagX = body.front().getSnX();
-                flagY = body.front().getSnY();
-            }   
-            for(int i = 0; i <= bodyCnt; i++){
-                body.at(i).updateMove(key);         
-            }
+        if(body.front().clock()) {    
+            for(int i = bodyCnt; i > 0; i-= 1){
+                    body.at(i).updateOtherMove(body.at(i-1).getSnX(), body.at(i-1).getSnY());
+                }    
+            body.front().updateMove(key);
         }   
 
         body.front().collisionCheck();
         a1.checkAppleEaten(body.front().getSnX(), body.front().getSnY());
 
-        for(int i = 0; i <= bodyCnt; i++){
+        for(int i = bodyCnt; i >= 0; i -= 1){
+            body.at(i).drawMainBodi();
+        }
+
+        
+
+   /*    for(int i = 0; i <= bodyCnt; i++){
             if(i > 0){
                 body.at(i).drawOtherBodi(body.front().getSnX() - i * 50,
                                          body.front().getSnY() - i * 50);
@@ -76,6 +66,7 @@ int main()
             }
             
         }
+            */ 
 
         a1.placeRandomApple();       
 

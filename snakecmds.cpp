@@ -65,6 +65,11 @@ void sneic::updateMove(char key) {
 
 }
 
+void sneic::updateOtherMove(int x, int y) {
+    snX = x;
+    snY = y;
+}
+
 bool sneic::clock() {
     tick++;
     if(tick > 10){

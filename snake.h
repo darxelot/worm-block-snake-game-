@@ -31,7 +31,6 @@ class sneic {
    int mY = GetScreenHeight() / snGirth;
 
    public:
-
    sneic(int x, int y);
    sneic();
 
@@ -46,6 +45,7 @@ class sneic {
    void drawOtherBodi(int x, int y);
 
    void updateMove(char key); // moves snake grid by grid based on key input
+   void updateOtherMove(int x, int y);
    void generateMap(); // generates map
    void collisionCheck(); // checks for wall collision
    void addBody(int sc);
