@@ -1,10 +1,5 @@
 #include "snake.h"
 
-/*sneic::sneic(int x, int y) {
-    snX = x;
-    snY = y;
-}*/
-
 sneic::sneic() {
     snX = 2 * snLength;
     snY = GetScreenHeight() / 2;
@@ -19,30 +14,53 @@ int sneic::getSnY() {
 }
 
 void sneic::drawMainBodi() {
-    DrawRectangle(snX, snY, snLength, snGirth, s1);
+    Rectangle rec = {snX, snY, snLength, snGirth};
+    DrawRectangleRounded(rec, 0.6, 3, s1);
 }
-/*void sneic::drawOtherBodi(int x, int y){
-    DrawRectangle(x, y, snLength, snGirth, s1);
-}*/
+
+void sneic::killSnake() {
+    deathStatus = false;
+}
+
+bool sneic::getLifeStatus() {
+    return deathStatus;
+}
 
 char sneic::keyDetect() {
 
-    if (IsKeyDown(KEY_DOWN)) {      
+    if (IsKeyDown(KEY_S)) {      
         lastMove = 'S';
     }
-    else if (IsKeyDown(KEY_UP)) {    
+    else if (IsKeyDown(KEY_W)) {    
         lastMove = 'W';
     }
-    else if (IsKeyDown(KEY_RIGHT)) {   
+    else if (IsKeyDown(KEY_D)) {   
         lastMove = 'D';
     }
-     else if (IsKeyDown(KEY_LEFT)) {  
+     else if (IsKeyDown(KEY_A)) {  
         lastMove = 'A';
     }
 
     return lastMove;
 }
 
+/* char sneic::preventOuroboros(char key){
+    memMove = lastMove;
+    if(key == 'S' && memMove == 'W'){
+        key = 'W';  
+    }
+    else if(key == 'W' && memMove == 'S'){
+        key = 'S';
+    }
+    else if(key == 'A' && memMove == 'D'){
+        key = 'D';
+    }
+    else if(key == 'D' && memMove == 'A'){
+        key = 'A';
+    }
+    return key;
+    memMove = key;
+} */
 
 void sneic::updateMove(char key) {
     switch(key) {
@@ -62,7 +80,6 @@ void sneic::updateMove(char key) {
         snX = snX - snGirth;
         break;
     }
-
 }
 
 void sneic::updateOtherMove(int x, int y) {
@@ -72,7 +89,7 @@ void sneic::updateOtherMove(int x, int y) {
 
 bool sneic::clock() {
     tick++;
-    if(tick > 10){
+    if(tick > 7){
         tick = 0;
         return true;
     }
@@ -99,7 +116,7 @@ void sneic::generateMap() {
 
 void sneic::collisionCheck() {
     if (snX <= 0 || snX >= (GetScreenWidth() - snGirth) || snY <= 0 || snY >= (GetScreenHeight() - snLength)) {
-        CloseWindow();
+        killSnake();
     }
 }
 
@@ -123,6 +140,7 @@ void apple::placeRandomApple() {
     DrawCircle(apX * snRefG + snRefG / 2, apY * snRefL + snRefL / 2, apLength / 2, a1);
 
     appleSpawned = true;
+
 }
 
 void apple::checkAppleEaten(int x, int y) {
@@ -138,4 +156,14 @@ bool apple::getRGStatus() {
 
 int apple::getScore() {
     return score;
+}
+
+void apple::printScore() {
+    DrawText(TextFormat("Score: %02i", score), GetScreenWidth()/20, GetScreenHeight()/90, 40, RED);
+}
+
+void apple::printDeathScreen() {
+    ClearBackground(a1);
+    DrawText(TextFormat("Score: %02i", score), GetScreenWidth()/3, GetScreenHeight()/2, 80, WHITE);
+    DrawText(TextFormat("YOU HAVE DIED :("), GetScreenWidth()/7, GetScreenHeight()/3, 80, WHITE);
 }

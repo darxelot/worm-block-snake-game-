@@ -3,7 +3,7 @@
 
 std::vector<sneic> body;
 int bodyCnt = -1;
-void addBody(int sc) { // still got work here to do
+void addBody(int sc) {
     if(sc > bodyCnt) {
         bodyCnt = sc;
         sneic bd;
@@ -17,40 +17,40 @@ int main()
     int scrWidth = 1000, scrHeight = 1000;
     InitWindow(scrWidth, scrHeight, "sneic");
     SetTargetFPS(60);
-    sneic s1;
     apple a1;
     char key;
 
-    
-
     while(!WindowShouldClose()) {
         //pre-draw
+       
         if(bodyCnt < 0) {
-        addBody(a1.getScore());
-        }
-        
-        
+            addBody(a1.getScore());
+        } 
+
+        if(body.front().getLifeStatus() == true){
 
         key = body.front().keyDetect();
-
 
         if(a1.getRGStatus() == false) {
             a1.genApValues();
         }
-        
-        
-        a1.checkAppleEaten(body.front().getSnX(), body.front().getSnY());
+
+        for(int i = bodyCnt; i >= 0; i--) {
+            a1.checkAppleEaten(body.at(i).getSnX(), body.at(i).getSnY());
+        }  
 
         //draw
         BeginDrawing();
 
         body.front().generateMap();
+        a1.printScore();
 
         if(body.front().clock()) {   
             addBody(a1.getScore()); 
             for(int i = bodyCnt; i > 0; i-= 1){
                     body.at(i).updateOtherMove(body.at(i-1).getSnX(), body.at(i-1).getSnY());
-                }    
+                } 
+                  
             body.front().updateMove(key);
         }   
 
@@ -58,19 +58,11 @@ int main()
             body.at(i).drawMainBodi();
         }
 
-        
-
-   /*    for(int i = 0; i <= bodyCnt; i++){
-            if(i > 0){
-                body.at(i).drawOtherBodi(body.front().getSnX() - i * 50,
-                                         body.front().getSnY() - i * 50);
+        for(int i = bodyCnt; i > 0; i -= 1){
+            if(body.front().getSnX() == body.at(i).getSnX() && body.front().getSnY() == body.at(i).getSnY()){
+                body.front().killSnake();
             }
-            else{
-                body.at(i).drawMainBodi();
-            }
-            
         }
-            */ 
 
         body.front().collisionCheck();    
 
@@ -78,6 +70,11 @@ int main()
 
         EndDrawing();
     }
-
+    else {
+        BeginDrawing();
+        a1.printDeathScreen();
+        EndDrawing();
+    }
+    }
     CloseWindow();
 }
