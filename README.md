@@ -5,9 +5,10 @@ Controlls: W A S D
 I know this probably won't see the light of the day on other systems, as I don't know docker (and bcz i only attached the c++ files, and not the cmake, json and others), 
 but here are some known issues:
 1. I wanted to add movement restriction (if the snakes moves by W, it can't switch on S, or if it moves by D, it can't switch on A), but I couldn't implement it.
-   So right now the game just ends if the snakes goes the oposite direction intoi itself. The issue appears when the snake is 2 blocks, because the selfCollision function
-   doesn't get triggered, and the snake can just do 360s. The selfCollision function starts working at 3+ body parts (including the head)
-2. I don't know yet how to add images, so the snake is made out of rounded rectangles, and the apples are circles.
+   So right now the game just ends if the snakes goes the oposite direction, into itself, or if it runs into a wall.
+   The biggest issue appears when the snake is 2 blocks, because the selfCollision function doesn't get triggered, and the snake can just do 180s.
+   The selfCollision function starts working at 3+ body parts (including the head)
+3. I don't know yet how to add images, so the snake is made out of purple rounded rectangles, and the apples are circles.
 
    !! I will solve these issues if I ever get back on working on this project !!
 
