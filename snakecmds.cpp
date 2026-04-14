@@ -1,9 +1,9 @@
 #include "snake.h"
 
-sneic::sneic(int x, int y) {
+/*sneic::sneic(int x, int y) {
     snX = x;
     snY = y;
-}
+}*/
 
 sneic::sneic() {
     snX = 2 * snLength;
@@ -21,9 +21,9 @@ int sneic::getSnY() {
 void sneic::drawMainBodi() {
     DrawRectangle(snX, snY, snLength, snGirth, s1);
 }
-void sneic::drawOtherBodi(int x, int y){
+/*void sneic::drawOtherBodi(int x, int y){
     DrawRectangle(x, y, snLength, snGirth, s1);
-}
+}*/
 
 char sneic::keyDetect() {
 

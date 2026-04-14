@@ -25,7 +25,10 @@ int main()
 
     while(!WindowShouldClose()) {
         //pre-draw
+        if(bodyCnt < 0) {
         addBody(a1.getScore());
+        }
+        
         
 
         key = body.front().keyDetect();
@@ -33,22 +36,23 @@ int main()
 
         if(a1.getRGStatus() == false) {
             a1.genApValues();
-        }   
+        }
+        
+        
+        a1.checkAppleEaten(body.front().getSnX(), body.front().getSnY());
 
         //draw
         BeginDrawing();
 
         body.front().generateMap();
 
-        if(body.front().clock()) {    
+        if(body.front().clock()) {   
+            addBody(a1.getScore()); 
             for(int i = bodyCnt; i > 0; i-= 1){
                     body.at(i).updateOtherMove(body.at(i-1).getSnX(), body.at(i-1).getSnY());
                 }    
             body.front().updateMove(key);
         }   
-
-        body.front().collisionCheck();
-        a1.checkAppleEaten(body.front().getSnX(), body.front().getSnY());
 
         for(int i = bodyCnt; i >= 0; i -= 1){
             body.at(i).drawMainBodi();
@@ -67,6 +71,8 @@ int main()
             
         }
             */ 
+
+        body.front().collisionCheck();    
 
         a1.placeRandomApple();       
 

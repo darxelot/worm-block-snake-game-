@@ -31,7 +31,7 @@ class sneic {
    int mY = GetScreenHeight() / snGirth;
 
    public:
-   sneic(int x, int y);
+   //sneic(int x, int y);
    sneic();
 
    int getSnX(); // fetch functions for the apple eating system
@@ -42,7 +42,7 @@ class sneic {
    }
 
    void drawMainBodi(); // draws snake
-   void drawOtherBodi(int x, int y);
+   //void drawOtherBodi(int x, int y);
 
    void updateMove(char key); // moves snake grid by grid based on key input
    void updateOtherMove(int x, int y);
