@@ -17,3 +17,5 @@ Functions I would like to add in the future:
 2. A start screen with some interactible buttons
 
 Other than that, it's a basic snake game that I had fun working on :)
+
+<img width="600" height="472" alt="34bf4225d55ef51c3967ae1b8b4e42a1" src="https://github.com/user-attachments/assets/d98afdba-ffda-48c4-a005-0f265bdbc131" />
